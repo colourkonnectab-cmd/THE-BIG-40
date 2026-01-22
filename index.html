@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Secret: The 40th Celebration</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Confetti library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --dark-bg: #0a0a0a;
+            --card-bg: #161616;
+        }
+        body {
+            background-color: var(--dark-bg);
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+        .playfair { font-family: 'Playfair Display', serif; }
+        
+        .gold-gradient {
+            background: linear-gradient(45deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .gold-border {
+            border: 1px solid transparent;
+            border-image: linear-gradient(45deg, #BF953F, #FCF6BA, #AA771C) 1;
+        }
+
+        .animate-shimmer {
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0) 100%);
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .blur-circle {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            opacity: 0.15;
+        }
+
+        .modal {
+            display: none;
+            background: rgba(0,0,0,0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-gold {
+            background: linear-gradient(45deg, #BF953F, #AA771C);
+            transition: all 0.3s ease;
+        }
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(191, 149, 63, 0.3);
+        }
+
+        /* Initial state: Hide page 2 */
+        #intelSection { display: none; }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+    <!-- Background Decor -->
+    <div class="blur-circle bg-yellow-500 w-64 h-64 -top-20 -left-20"></div>
+    <div class="blur-circle bg-yellow-700 w-96 h-96 -bottom-20 -right-20"></div>
+
+    <div class="max-w-xl w-full relative z-10">
+        
+        <!-- UI PAGE 1: OPENING INTERFACE -->
+        <div id="mainSection" class="bg-[#161616] gold-border p-8 md:p-12 shadow-2xl text-center relative overflow-hidden">
+            <div class="absolute inset-0 animate-shimmer pointer-events-none"></div>
+            
+            <header class="mb-8">
+                <p class="uppercase tracking-[0.3em] text-xs text-gray-400 mb-2">Classified Information</p>
+                <h1 class="text-3xl md:text-5xl playfair font-bold gold-gradient mb-4 uppercase">Top Secret Bro Announcement</h1>
+                <div class="w-24 h-[1px] bg-yellow-600 mx-auto"></div>
+            </header>
+
+            <div class="space-y-6 text-gray-200 leading-relaxed">
+                <p class="text-lg font-light">Gentlemen,</p>
+                <p class="text-sm md:text-base italic">
+                    One of our own is unknowingly turning <span class="text-yellow-500 font-bold">40</span> (yes, FOUR-ZERO 😜) and this crime cannot go uncelebrated.
+                </p>
+
+                <div class="bg-black/40 p-6 rounded-lg border border-red-900/30 my-8">
+                    <p class="text-red-500 font-bold uppercase tracking-widest text-xs mb-2">⚠️ Mission Objective</p>
+                    <p class="text-sm leading-relaxed">
+                        This is a <span class="text-white font-bold underline">SURPRISE PARTY</span> — the birthday boy has ZERO clue. Show up, act normal, and remind him he’s officially in the 40s club.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-10 flex justify-center">
+                <button onclick="toggleModal('rsvpModal')" class="btn-gold px-12 py-4 rounded-full font-bold text-black uppercase tracking-wider text-sm">
+                    Confirm Attendance
+                </button>
+            </div>
+
+            <footer class="mt-12 text-gray-500 text-[10px] uppercase tracking-[0.2em]">
+                Strictly Confidential 🍻
+            </footer>
+        </div>
+
+        <!-- UI PAGE 2: INTERNAL INTEL PAGE -->
+        <div id="intelSection" class="bg-[#161616] gold-border p-8 md:p-12 shadow-2xl text-center relative overflow-hidden">
+            <header class="mb-8">
+                <p class="uppercase tracking-[0.3em] text-xs text-gray-400 mb-2">Classified Information</p>
+                <h1 class="text-3xl md:text-5xl playfair font-bold gold-gradient mb-4 uppercase">Top Secret Bro Announcement</h1>
+                <div class="w-24 h-[1px] bg-yellow-600 mx-auto"></div>
+            </header>
+
+            <div class="space-y-6 text-gray-200 leading-relaxed">
+                <p class="text-lg font-light">Gentlemen,</p>
+                <p class="text-sm md:text-base italic">
+                    One of our own is unknowingly turning <span class="text-yellow-500 font-bold">40</span> and this crime cannot go uncelebrated.
+                </p>
+
+                <div class="grid grid-cols-1 gap-4 my-8 text-left">
+                    <div class="flex items-center space-x-4 border-l-2 border-yellow-600 pl-4 py-2">
+                        <span class="text-2xl">📅</span>
+                        <div>
+                            <p class="text-xs uppercase text-gray-500">Date</p>
+                            <p class="font-semibold text-lg">31st January</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4 border-l-2 border-yellow-600 pl-4 py-2">
+                        <span class="text-2xl">⏰</span>
+                        <div>
+                            <p class="text-xs uppercase text-gray-500">Time</p>
+                            <p class="font-semibold text-lg">8:00 PM Sharp</p>
+                            <p class="text-[10px] text-yellow-500">(late entry = extra birthday teasing)</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4 border-l-2 border-yellow-600 pl-4 py-2">
+                        <span class="text-2xl">📍</span>
+                        <div>
+                            <p class="text-xs uppercase text-gray-500">Venue</p>
+                            <p class="font-semibold text-lg">Cafe Holiday, Mira Road</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="py-4 space-y-1">
+                    <p class="text-yellow-500/90 font-medium text-lg">
+                        🎂 Drinks | 🍔 Food | 😂 Laughs
+                    </p>
+                    <p class="text-gray-400 text-sm italic">
+                        Unlimited age jokes guaranteed
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-10">
+                <button onclick="sendToWhatsApp()" class="w-full btn-gold py-4 rounded-full font-bold text-black uppercase tracking-wider text-sm shadow-xl">
+                    Finalize RSVP (WhatsApp)
+                </button>
+            </div>
+
+            <footer class="mt-12 text-gray-500 text-[10px] uppercase tracking-[0.2em]">
+                Let’s make this one unforgettable 🍻
+            </footer>
+        </div>
+    </div>
+
+    <!-- RSVP Modal -->
+    <div id="rsvpModal" class="modal fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div class="bg-[#1a1a1a] border border-yellow-600 p-8 w-full max-w-md rounded-xl shadow-2xl">
+            <h2 class="text-2xl gold-gradient playfair font-bold mb-4">Accept Mission</h2>
+            <p class="text-gray-400 text-sm mb-6">Confirm your details to unlock the briefing.</p>
+            
+            <form id="rsvpForm" class="space-y-4">
+                <input type="text" id="guestName" placeholder="Your Name" required class="w-full bg-black border border-gray-700 p-3 rounded text-white focus:outline-none focus:border-yellow-600">
+                <select id="attendance" class="w-full bg-black border border-gray-700 p-3 rounded text-white focus:outline-none focus:border-yellow-600">
+                    <option value="I'm in! (Count me for the rounds 🍻)">I'm in! (Count me for the rounds 🍻)</option>
+                    <option value="Checking schedule... but high chance!">Still checking... but 99% yes.</option>
+                </select>
+                <div class="flex space-x-4 mt-6">
+                    <button type="button" onclick="toggleModal('rsvpModal')" class="flex-1 text-gray-400 hover:text-white transition-colors">Cancel</button>
+                    <button type="submit" class="flex-1 btn-gold py-3 rounded text-black font-bold uppercase text-sm">Confirm</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let rsvpData = { name: '', status: '' };
+
+        function toggleModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
+            }
+        }
+
+        document.getElementById('rsvpForm').onsubmit = function(e) {
+            e.preventDefault();
+            
+            rsvpData.name = document.getElementById('guestName').value;
+            rsvpData.status = document.getElementById('attendance').value;
+
+            document.getElementById('mainSection').style.display = 'none';
+            toggleModal('rsvpModal');
+            document.getElementById('intelSection').style.display = 'block';
+
+            try {
+                confetti({ 
+                    particleCount: 150, 
+                    spread: 80, 
+                    origin: { y: 0.6 }, 
+                    colors: ['#BF953F', '#FCF6BA', '#AA771C'] 
+                });
+            } catch (err) {}
+        }
+
+        function sendToWhatsApp() {
+            const phone = "9892993310";
+            const message = `🚨 RSVP for Surprise 40th Party 🚨\n\nName: ${rsvpData.name || 'A Guest'}\nStatus: ${rsvpData.status || 'Confirmed'}\n\nCan't wait! 🍻`;
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/${phone}?text=${encodedMessage}`, '_blank');
+        }
+    </script>
+</body>
+</html>
